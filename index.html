@@ -30,8 +30,6 @@
             --success: #10B981;
             --danger: #EF4444;
             --warning: #F59E0B;
-            --message-sent: linear-gradient(135deg, #4F8EF7, #6C63FF);
-            --message-received: #FFFFFF;
         }
 
         body {
@@ -40,13 +38,12 @@
             overflow: hidden;
         }
 
-        /* ===== SCROLLBAR ===== */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        /* ===== AUTH SECTION ===== */
+        /* ===== AUTH ===== */
         #authSection {
             display: flex;
             align-items: center;
@@ -103,7 +100,7 @@
             padding: 40px;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
             position: relative;
             z-index: 10;
             animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -128,7 +125,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(79, 142, 247, 0.4);
+            box-shadow: 0 8px 20px rgba(79,142,247,0.4);
         }
 
         .auth-logo .logo-icon svg {
@@ -174,7 +171,7 @@
         .auth-tab.active {
             background: white;
             color: var(--primary);
-            box-shadow: 0 2px 8px rgba(79, 142, 247, 0.2);
+            box-shadow: 0 2px 8px rgba(79,142,247,0.2);
         }
 
         .form-group {
@@ -194,22 +191,6 @@
 
         .input-wrapper {
             position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .input-wrapper svg {
-            position: absolute;
-            left: 14px;
-            width: 18px;
-            height: 18px;
-            stroke: var(--text-light);
-            fill: none;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transition: stroke 0.3s;
-            pointer-events: none;
         }
 
         .input-wrapper input {
@@ -226,27 +207,30 @@
 
         .input-wrapper input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.1);
+            box-shadow: 0 0 0 4px rgba(79,142,247,0.1);
         }
 
-        .input-wrapper input:focus + svg,
-        .input-wrapper:focus-within svg {
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-light);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: none;
+            transition: stroke 0.3s;
+        }
+
+        .input-wrapper input:focus ~ .input-icon {
             stroke: var(--primary);
         }
 
-        .input-wrapper svg { order: 2; }
-        .input-wrapper input { order: 1; }
-
-        .input-wrapper {
-            flex-direction: row-reverse;
-        }
-
-        .input-wrapper svg {
-            position: absolute;
-            left: 14px;
-            right: auto;
-        }
-
+        /* ===== BUTTON STATES ===== */
         .btn-primary {
             width: 100%;
             padding: 14px;
@@ -258,13 +242,14 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(79, 142, 247, 0.4);
+            box-shadow: 0 4px 15px rgba(79,142,247,0.4);
             position: relative;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
+            min-height: 52px;
         }
 
         .btn-primary::before {
@@ -276,27 +261,48 @@
             transition: left 0.5s;
         }
 
-        .btn-primary:hover::before { left: 100%; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79, 142, 247, 0.5); }
-        .btn-primary:active { transform: translateY(0); }
+        .btn-primary:not(:disabled):hover::before { left: 100%; }
+        .btn-primary:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79,142,247,0.5); }
+        .btn-primary:not(:disabled):active { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.85; cursor: not-allowed; transform: none; }
+
+        .btn-text {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ===== SPINNER ===== */
+        .btn-spinner {
+            width: 22px;
+            height: 22px;
+            border: 2.5px solid rgba(255,255,255,0.35);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
         .form-error {
             color: var(--danger);
             font-size: 12px;
             margin-top: 6px;
-            display: flex;
+            display: none;
             align-items: center;
             gap: 4px;
             animation: shake 0.3s ease;
         }
 
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
+            0%,100% { transform: translateX(0); }
             25% { transform: translateX(-5px); }
             75% { transform: translateX(5px); }
         }
 
-        /* ===== MAIN APP ===== */
+        /* ===== APP ===== */
         #appSection {
             display: none;
             height: 100vh;
@@ -322,55 +328,50 @@
         }
 
         .sidebar-header {
-            padding: 20px;
+            padding: 16px;
             background: white;
             border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
         }
 
         .user-profile {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .avatar {
-            width: 44px;
-            height: 44px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
             font-weight: 700;
             color: white;
             flex-shrink: 0;
             position: relative;
-            box-shadow: 0 4px 12px rgba(79, 142, 247, 0.3);
+            box-shadow: 0 4px 12px rgba(79,142,247,0.3);
         }
 
-        .avatar.large {
-            width: 52px;
-            height: 52px;
-            font-size: 22px;
-        }
+        .avatar.large { width: 46px; height: 46px; font-size: 18px; }
 
         .online-dot {
             position: absolute;
-            bottom: 2px;
-            right: 2px;
-            width: 12px;
-            height: 12px;
+            bottom: 1px;
+            right: 1px;
+            width: 11px;
+            height: 11px;
             background: var(--success);
             border-radius: 50%;
             border: 2px solid white;
         }
 
         .user-info { flex: 1; min-width: 0; }
+
         .user-info .username {
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-primary);
             white-space: nowrap;
             overflow: hidden;
@@ -383,14 +384,9 @@
             font-weight: 500;
         }
 
-        .header-actions {
-            display: flex;
-            gap: 8px;
-        }
-
         .icon-btn {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border: none;
             background: var(--bg);
             border-radius: 10px;
@@ -401,15 +397,25 @@
             transition: all 0.2s ease;
             color: var(--text-secondary);
             position: relative;
+            flex-shrink: 0;
         }
 
         .icon-btn:hover { background: var(--primary-light); color: var(--primary); }
-        .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .icon-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
 
         .badge {
             position: absolute;
-            top: -4px;
-            right: -4px;
+            top: -5px;
+            right: -5px;
             background: var(--danger);
             color: white;
             border-radius: 50%;
@@ -421,12 +427,34 @@
             align-items: center;
             justify-content: center;
             border: 2px solid white;
-            animation: pulse 2s infinite;
+            animation: pulseBadge 2s infinite;
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
+        @keyframes pulseBadge {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .logout-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: #FEE2E2;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            color: var(--danger);
+            flex-shrink: 0;
+        }
+
+        .logout-btn:hover { background: var(--danger); color: white; }
+        .logout-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .search-wrapper {
+            position: relative;
         }
 
         .search-bar {
@@ -435,7 +463,7 @@
 
         .search-bar input {
             width: 100%;
-            padding: 10px 14px 10px 38px;
+            padding: 10px 14px 10px 36px;
             border: 2px solid var(--border);
             border-radius: 12px;
             font-size: 14px;
@@ -448,12 +476,12 @@
         .search-bar input:focus {
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1);
+            box-shadow: 0 0 0 3px rgba(79,142,247,0.1);
         }
 
         .search-bar svg {
             position: absolute;
-            left: 12px;
+            left: 11px;
             top: 50%;
             transform: translateY(-50%);
             width: 16px;
@@ -466,7 +494,6 @@
             pointer-events: none;
         }
 
-        /* ===== SEARCH RESULTS ===== */
         .search-results {
             display: none;
             position: absolute;
@@ -474,10 +501,10 @@
             left: 0; right: 0;
             background: white;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
             border: 1px solid var(--border);
-            z-index: 100;
-            max-height: 200px;
+            z-index: 200;
+            max-height: 220px;
             overflow-y: auto;
         }
 
@@ -487,7 +514,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             cursor: pointer;
             transition: background 0.2s;
         }
@@ -495,16 +522,61 @@
         .search-result-item:hover { background: var(--bg); }
         .search-result-item:first-child { border-radius: 12px 12px 0 0; }
         .search-result-item:last-child { border-radius: 0 0 12px 12px; }
+        .search-result-item .sname { font-size: 14px; font-weight: 600; color: var(--text-primary); flex:1; }
+        .search-result-item .online-label { font-size: 11px; color: var(--success); font-weight: 600; }
+        .search-result-item .offline-label { font-size: 11px; color: var(--text-light); font-weight: 500; }
+        .search-result-item .action-hint { font-size: 12px; color: var(--primary); font-weight: 600; }
 
-        .search-result-item .name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-        .search-result-item .action-hint { font-size: 12px; color: var(--primary); margin-left: auto; font-weight: 500; }
+        /* ===== SIDEBAR TABS ===== */
+        .sidebar-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 12px 8px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .sidebar-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .sidebar-tab .tab-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--danger);
+            color: white;
+            border-radius: 10px;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
 
         /* ===== SIDEBAR CONTENT ===== */
         .sidebar-content {
             flex: 1;
             overflow-y: auto;
-            padding: 12px;
         }
+
+        .tab-panel { display: none; padding: 10px; }
+        .tab-panel.active { display: block; }
 
         .section-label {
             font-size: 11px;
@@ -518,13 +590,12 @@
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px;
+            gap: 10px;
+            padding: 11px 10px;
             border-radius: 14px;
             cursor: pointer;
             transition: all 0.2s ease;
-            margin-bottom: 4px;
-            position: relative;
+            margin-bottom: 2px;
         }
 
         .contact-item:hover { background: var(--bg); }
@@ -540,7 +611,6 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #a18cd1, #fbc2eb);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -551,11 +621,25 @@
             position: relative;
         }
 
-        .contact-avatar.alt1 { background: linear-gradient(135deg, #f093fb, #f5576c); }
-        .contact-avatar.alt2 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-        .contact-avatar.alt3 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-        .contact-avatar.alt4 { background: linear-gradient(135deg, #fa709a, #fee140); }
-        .contact-avatar.alt5 { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .ca0 { background: linear-gradient(135deg, #4F8EF7, #6C63FF); }
+        .ca1 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .ca2 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .ca3 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .ca4 { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .ca5 { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .ca6 { background: linear-gradient(135deg, #f7971e, #ffd200); }
+        .ca7 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+        .contact-online-dot {
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
 
         .unread-badge {
             background: var(--primary);
@@ -568,6 +652,87 @@
             text-align: center;
         }
 
+        .sidebar-empty {
+            text-align: center;
+            padding: 30px 16px;
+        }
+
+        .sidebar-empty .emoji { font-size: 36px; margin-bottom: 12px; }
+        .sidebar-empty p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+        /* ===== USER WORLD ITEM ===== */
+        .world-user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+
+        .world-user-item:hover { background: var(--bg); }
+
+        .world-user-info { flex: 1; min-width: 0; }
+        .world-user-name { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .world-user-status { font-size: 12px; margin-top: 2px; }
+        .world-user-status.online { color: var(--success); }
+        .world-user-status.offline { color: var(--text-light); }
+
+        .connect-btn {
+            padding: 5px 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .connect-btn:hover { background: var(--primary); color: white; }
+        .connect-btn.sent { background: #FEF3C7; color: #D97706; cursor: default; }
+        .connect-btn.connected { background: #D1FAE5; color: #059669; cursor: pointer; }
+
+        /* ===== REQUESTS PANEL ===== */
+        .request-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s;
+        }
+
+        .request-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+
+        .req-info { flex: 1; min-width: 0; }
+        .req-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .req-text { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .req-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+        .req-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .req-btn.accept { background: var(--success); color: white; }
+        .req-btn.accept:hover { background: #059669; transform: scale(1.05); }
+        .req-btn.decline { background: var(--bg); color: var(--danger); border: 1px solid #FCA5A5; }
+        .req-btn.decline:hover { background: #FEE2E2; }
+
         /* ===== CHAT PANEL ===== */
         .chat-panel {
             flex: 1;
@@ -575,9 +740,9 @@
             flex-direction: column;
             background: var(--chat-bg);
             overflow: hidden;
+            position: relative;
         }
 
-        /* Empty state */
         .empty-state {
             flex: 1;
             display: flex;
@@ -588,37 +753,27 @@
             text-align: center;
         }
 
-        .empty-state .illustration {
-            width: 200px;
-            height: 200px;
-            margin-bottom: 24px;
-            opacity: 0.8;
-        }
-
+        .empty-state .illustration { width: 180px; height: 180px; margin-bottom: 24px; }
         .empty-state h3 { font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
         .empty-state p { color: var(--text-secondary); font-size: 14px; max-width: 280px; line-height: 1.6; }
 
-        /* Chat header */
         .chat-header {
             display: none;
-            padding: 16px 20px;
+            padding: 14px 18px;
             background: white;
             border-bottom: 1px solid var(--border);
             align-items: center;
             gap: 12px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            flex-shrink: 0;
         }
 
         .chat-header.show { display: flex; }
+        .chat-user-info { flex: 1; }
+        .chat-user-name { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+        .chat-user-status { font-size: 12px; color: var(--text-light); }
+        .chat-user-status.online { color: var(--success); }
 
-        .chat-header .chat-user-info { flex: 1; }
-        .chat-header .chat-user-name { font-size: 16px; font-weight: 700; color: var(--text-primary); }
-        .chat-header .chat-user-status { font-size: 12px; color: var(--text-light); }
-        .chat-header .chat-user-status.online { color: var(--success); }
-
-        .chat-header-actions { display: flex; gap: 8px; }
-
-        /* Messages area */
         .messages-area {
             display: none;
             flex: 1;
@@ -655,7 +810,7 @@
 
         .message-wrapper {
             display: flex;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             animation: messageIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
@@ -669,21 +824,20 @@
 
         .message-bubble {
             max-width: 65%;
-            padding: 12px 16px;
+            padding: 11px 15px;
             border-radius: 18px;
-            position: relative;
             word-break: break-word;
         }
 
         .message-wrapper.sent .message-bubble {
-            background: var(--message-sent);
+            background: linear-gradient(135deg, #4F8EF7, #6C63FF);
             color: white;
             border-bottom-right-radius: 4px;
-            box-shadow: 0 4px 15px rgba(79, 142, 247, 0.3);
+            box-shadow: 0 4px 15px rgba(79,142,247,0.3);
         }
 
         .message-wrapper.received .message-bubble {
-            background: var(--message-received);
+            background: white;
             color: var(--text-primary);
             border-bottom-left-radius: 4px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
@@ -697,22 +851,22 @@
             opacity: 0.7;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .message-wrapper.sent .message-time { justify-content: flex-end; }
 
-        .msg-status { width: 14px; height: 14px; }
-
-        /* Input area */
         .chat-input-area {
             display: none;
-            padding: 16px 20px;
+            padding: 14px 18px;
             background: white;
             border-top: 1px solid var(--border);
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
-        .chat-input-area.show { display: flex; align-items: center; gap: 12px; }
+        .chat-input-area.show { display: flex; }
 
         .message-input-wrapper {
             flex: 1;
@@ -728,7 +882,7 @@
         .message-input-wrapper:focus-within {
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.1);
+            box-shadow: 0 0 0 4px rgba(79,142,247,0.1);
         }
 
         .message-input-wrapper input {
@@ -753,15 +907,15 @@
             align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(79, 142, 247, 0.4);
+            box-shadow: 0 4px 12px rgba(79,142,247,0.4);
             flex-shrink: 0;
         }
 
-        .send-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(79, 142, 247, 0.5); }
+        .send-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(79,142,247,0.5); }
         .send-btn:active { transform: scale(0.95); }
         .send-btn svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* ===== MODAL ===== */
+        /* ===== MODALS ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -806,7 +960,6 @@
         .modal-icon svg { width: 32px; height: 32px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .modal h3 { font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
         .modal p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
-
         .modal-actions { display: flex; gap: 12px; }
 
         .btn-accept {
@@ -822,7 +975,7 @@
             transition: all 0.3s ease;
         }
 
-        .btn-accept:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4); }
+        .btn-accept:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16,185,129,0.4); }
 
         .btn-decline {
             flex: 1;
@@ -838,43 +991,6 @@
         }
 
         .btn-decline:hover { background: #FEE2E2; border-color: var(--danger); color: var(--danger); }
-
-        /* ===== REQUESTS PANEL ===== */
-        .requests-modal {
-            max-width: 480px;
-        }
-
-        .request-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px;
-            background: var(--bg);
-            border-radius: 14px;
-            margin-bottom: 10px;
-            text-align: left;
-        }
-
-        .request-item .req-info { flex: 1; }
-        .request-item .req-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-        .request-item .req-text { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-
-        .request-item .req-actions { display: flex; gap: 8px; }
-
-        .req-btn {
-            padding: 7px 14px;
-            border: none;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .req-btn.accept { background: var(--success); color: white; }
-        .req-btn.accept:hover { background: #059669; transform: scale(1.05); }
-        .req-btn.decline { background: var(--bg); color: var(--danger); border: 1px solid #FCA5A5; }
-        .req-btn.decline:hover { background: #FEE2E2; }
 
         /* ===== TOAST ===== */
         .toast-container {
@@ -896,7 +1012,7 @@
             border-radius: 14px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.12);
             min-width: 280px;
-            max-width: 380px;
+            max-width: 360px;
             animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             border-left: 4px solid var(--primary);
         }
@@ -911,83 +1027,55 @@
         }
 
         @keyframes toastOut {
-            from { opacity: 1; transform: translateX(0); }
-            to { opacity: 0; transform: translateX(100%); }
+            from { opacity: 1; transform: translateX(0); max-height: 100px; }
+            to { opacity: 0; transform: translateX(100%); max-height: 0; }
         }
 
         .toast-icon { width: 20px; height: 20px; flex-shrink: 0; }
         .toast-content { flex: 1; }
         .toast-title { font-size: 13px; font-weight: 700; color: var(--text-primary); }
         .toast-message { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-        .toast-close { width: 20px; height: 20px; cursor: pointer; color: var(--text-light); flex-shrink: 0; }
 
-        /* ===== LOADING ===== */
-        .spinner {
+        .toast-close {
             width: 20px;
             height: 20px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .loading-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(255,255,255,0.9);
+            cursor: pointer;
+            color: var(--text-light);
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 24px;
-            z-index: 10;
+        }
+
+        /* ===== LOADING ===== */
+        .messages-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            gap: 14px;
         }
 
         .loading-spinner {
-            width: 40px;
-            height: 40px;
+            width: 32px;
+            height: 32px;
             border: 3px solid var(--border);
             border-top-color: var(--primary);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
 
-        .messages-loading {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 40px;
-            gap: 12px;
-        }
-
-        .messages-loading .loading-spinner { width: 32px; height: 32px; }
         .messages-loading p { color: var(--text-light); font-size: 13px; }
 
-        /* ===== LOGOUT BTN ===== */
-        .logout-btn {
-            width: 36px;
-            height: 36px;
-            border: none;
-            background: #FEE2E2;
-            border-radius: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-            color: var(--danger);
-        }
-
-        .logout-btn:hover { background: var(--danger); color: white; }
-        .logout-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-        /* ===== MOBILE TOGGLE ===== */
+        /* ===== MOBILE ===== */
         .mobile-back-btn {
             display: none;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border: none;
             background: var(--bg);
             border-radius: 10px;
@@ -995,110 +1083,103 @@
             align-items: center;
             justify-content: center;
             color: var(--text-secondary);
+            flex-shrink: 0;
         }
 
         .mobile-back-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* ===== EMPTY STATE IN SIDEBAR ===== */
-        .sidebar-empty {
-            text-align: center;
-            padding: 30px 16px;
-        }
-
-        .sidebar-empty p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
-        .sidebar-empty .emoji { font-size: 32px; margin-bottom: 12px; }
-
-        /* ===== STATUS INDICATOR ===== */
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 4px;
-        }
-
-        .status-dot.online { background: var(--success); }
-        .status-dot.offline { background: var(--text-light); }
-
-        /* ===== TYPING INDICATOR ===== */
-        .typing-indicator {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 10px 14px;
-            background: white;
-            border-radius: 18px;
-            border-bottom-left-radius: 4px;
-            width: fit-content;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            margin-bottom: 16px;
-        }
-
-        .typing-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--text-light);
-            animation: typingBounce 1.4s infinite;
-        }
-
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes typingBounce {
-            0%, 60%, 100% { transform: translateY(0); }
-            30% { transform: translateY(-8px); }
-        }
-
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .sidebar {
                 position: fixed;
                 left: 0; top: 0;
                 height: 100vh;
                 z-index: 100;
-                transform: translateX(0);
                 width: 100%;
+                min-width: unset;
             }
 
             .sidebar.hidden { transform: translateX(-100%); }
-
-            .chat-panel { width: 100%; }
-
             .mobile-back-btn { display: flex; }
-
-            .auth-card { margin: 16px; padding: 28px 24px; }
+            .auth-card { margin: 16px; padding: 28px 20px; }
         }
 
         @media (max-width: 480px) {
-            .auth-card { padding: 24px 20px; }
-            .auth-logo h1 { font-size: 24px; }
             .message-bubble { max-width: 85%; }
+            .toast-container { left: 16px; right: 16px; }
+            .toast { min-width: unset; }
         }
 
-        /* ===== PENDING REQUEST ITEM ===== */
-        .pending-contact {
-            opacity: 0.7;
+        /* ===== NEW REQUEST POPUP ===== */
+        .new-request-popup {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: white;
+            border-radius: 18px;
+            padding: 16px 20px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            display: none;
+            align-items: center;
+            gap: 14px;
+            z-index: 800;
+            max-width: 320px;
+            border: 1px solid var(--border);
+            animation: slideUpPopup 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        .pending-tag {
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 20px;
-            background: #FEF3C7;
-            color: #D97706;
+        .new-request-popup.show { display: flex; }
+
+        @keyframes slideUpPopup {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popup-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .popup-icon svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .popup-content { flex: 1; }
+        .popup-title { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+        .popup-msg { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .popup-actions { display: flex; gap: 6px; margin-top: 10px; }
+
+        .popup-btn {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
             font-weight: 600;
-            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .request-tag {
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 20px;
-            background: #E0E7FF;
-            color: var(--primary);
-            font-weight: 600;
-            white-space: nowrap;
+        .popup-btn.accept { background: var(--success); color: white; }
+        .popup-btn.accept:hover { background: #059669; }
+        .popup-btn.decline { background: var(--bg); color: var(--danger); border: 1px solid #FCA5A5; }
+        .popup-btn.decline:hover { background: #FEE2E2; }
+
+        .popup-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: var(--bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-light);
+            flex-shrink: 0;
+            align-self: flex-start;
         }
     </style>
 </head>
@@ -1107,13 +1188,25 @@
 <!-- Toast Container -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- ===== AUTH SECTION ===== -->
+<!-- New Request Popup -->
+<div class="new-request-popup" id="newRequestPopup">
+    <div class="popup-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </div>
+    <div class="popup-content">
+        <div class="popup-title">New Chat Request!</div>
+        <div class="popup-msg" id="popupMsg">Someone wants to chat</div>
+        <div class="popup-actions">
+            <button class="popup-btn accept" id="popupAcceptBtn">✓ Accept</button>
+            <button class="popup-btn decline" id="popupDeclineBtn">✕ Decline</button>
+        </div>
+    </div>
+    <button class="popup-close" id="popupCloseBtn">✕</button>
+</div>
+
+<!-- ===== AUTH ===== -->
 <div id="authSection">
     <div class="auth-card">
-        <div id="authLoading" style="display:none;" class="loading-overlay">
-            <div class="loading-spinner"></div>
-        </div>
-
         <div class="auth-logo">
             <div class="logo-icon">
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1125,55 +1218,55 @@
         </div>
 
         <div class="auth-tabs">
-            <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign In</button>
-            <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+            <button class="auth-tab active" id="loginTabBtn" onclick="switchTab('login')">Sign In</button>
+            <button class="auth-tab" id="signupTabBtn" onclick="switchTab('signup')">Sign Up</button>
         </div>
 
         <!-- Login Form -->
-        <form id="loginForm" onsubmit="handleLogin(event)">
+        <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
             <div class="form-group">
                 <label>Username</label>
                 <div class="input-wrapper">
                     <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username" required>
-                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
-                <div class="form-error" id="loginUsernameError" style="display:none;"></div>
+                <div class="form-error" id="loginUsernameError"></div>
             </div>
             <div class="form-group">
                 <label>Password</label>
                 <div class="input-wrapper">
                     <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
-                <div class="form-error" id="loginPasswordError" style="display:none;"></div>
+                <div class="form-error" id="loginPasswordError"></div>
             </div>
-            <div class="form-error" id="loginError" style="display:none;"></div>
+            <div class="form-error" id="loginError"></div>
             <button type="submit" class="btn-primary" id="loginBtn">
-                <span id="loginBtnText">Sign In</span>
+                <span class="btn-text" id="loginBtnText">Sign In</span>
             </button>
         </form>
 
         <!-- Signup Form -->
-        <form id="signupForm" onsubmit="handleSignup(event)" style="display:none;">
+        <form id="signupForm" onsubmit="handleSignup(event)" style="display:none;" autocomplete="off">
             <div class="form-group">
                 <label>Username</label>
                 <div class="input-wrapper">
-                    <input type="text" id="signupUsername" placeholder="Choose a username" autocomplete="username" required>
-                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <input type="text" id="signupUsername" placeholder="Choose a username (letters, numbers, _)" autocomplete="off" required>
+                    <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 </div>
-                <div class="form-error" id="signupUsernameError" style="display:none;"></div>
+                <div class="form-error" id="signupUsernameError"></div>
             </div>
             <div class="form-group">
                 <label>Password</label>
                 <div class="input-wrapper">
                     <input type="password" id="signupPassword" placeholder="Create a password (min 6 chars)" autocomplete="new-password" required>
-                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </div>
-                <div class="form-error" id="signupPasswordError" style="display:none;"></div>
+                <div class="form-error" id="signupPasswordError"></div>
             </div>
-            <div class="form-error" id="signupError" style="display:none;"></div>
+            <div class="form-error" id="signupError"></div>
             <button type="submit" class="btn-primary" id="signupBtn">
-                <span id="signupBtnText">Create Account</span>
+                <span class="btn-text" id="signupBtnText">Create Account</span>
             </button>
         </form>
     </div>
@@ -1184,16 +1277,17 @@
     <div class="app-layout">
         <!-- Sidebar -->
         <div class="sidebar" id="sidebar">
+            <!-- Header -->
             <div class="sidebar-header">
                 <div class="user-profile">
                     <div class="avatar large" id="sidebarAvatar">
                         <div class="online-dot"></div>
                     </div>
                     <div class="user-info">
-                        <div class="username" id="sidebarUsername">Loading...</div>
+                        <div class="username" id="sidebarUsername">...</div>
                         <div class="status">● Online</div>
                     </div>
-                    <button class="icon-btn" id="requestsBtn" onclick="showRequestsModal()" title="Chat Requests">
+                    <button class="icon-btn" id="requestsIconBtn" onclick="switchSidebarTab('requests')" title="Requests">
                         <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                         <span class="badge" id="requestsBadge" style="display:none;">0</span>
                     </button>
@@ -1201,18 +1295,59 @@
                         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </button>
                 </div>
-                <div class="search-bar" style="position:relative;">
-                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="searchInput" placeholder="Search users..." oninput="handleSearch(this.value)" autocomplete="off">
+                <div class="search-wrapper">
+                    <div class="search-bar">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" placeholder="Search users..." oninput="handleSearch(this.value)" autocomplete="off">
+                    </div>
                     <div class="search-results" id="searchResults"></div>
                 </div>
             </div>
-            <div class="sidebar-content" id="sidebarContent">
-                <div class="section-label">Conversations</div>
-                <div id="contactsList">
-                    <div class="sidebar-empty">
-                        <div class="emoji">💬</div>
-                        <p>No conversations yet. Search for users to start chatting!</p>
+
+            <!-- Sidebar Tabs -->
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" id="tab-chats" onclick="switchSidebarTab('chats')">💬 Chats</button>
+                <button class="sidebar-tab" id="tab-world" onclick="switchSidebarTab('world')">
+                    🌍 People
+                    <span class="tab-badge" id="worldCountBadge" style="display:none;">0</span>
+                </button>
+                <button class="sidebar-tab" id="tab-requests" onclick="switchSidebarTab('requests')">
+                    📨 Requests
+                    <span class="tab-badge" id="requestsTabBadge" style="display:none;">0</span>
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="sidebar-content">
+                <!-- Chats Tab -->
+                <div class="tab-panel active" id="panel-chats">
+                    <div id="contactsList">
+                        <div class="sidebar-empty">
+                            <div class="emoji">💬</div>
+                            <p>No conversations yet.<br>Search or browse People to start!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- World/People Tab -->
+                <div class="tab-panel" id="panel-world">
+                    <div class="section-label" style="padding:12px 10px 6px;">All Users in ChatFlow</div>
+                    <div id="worldUsersList">
+                        <div class="sidebar-empty">
+                            <div class="emoji">🌍</div>
+                            <p>Loading users...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requests Tab -->
+                <div class="tab-panel" id="panel-requests">
+                    <div class="section-label" style="padding:12px 10px 6px;">Incoming Requests</div>
+                    <div id="incomingRequestsList">
+                        <div class="sidebar-empty">
+                            <div class="emoji">📨</div>
+                            <p>No pending requests</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1220,63 +1355,52 @@
 
         <!-- Chat Panel -->
         <div class="chat-panel" id="chatPanel">
-            <!-- Chat Header -->
             <div class="chat-header" id="chatHeader">
                 <button class="mobile-back-btn" onclick="showSidebar()">
                     <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
-                <div class="contact-avatar" id="chatHeaderAvatar"></div>
+                <div class="contact-avatar ca0" id="chatHeaderAvatar" style="width:40px;height:40px;font-size:15px;"></div>
                 <div class="chat-user-info">
                     <div class="chat-user-name" id="chatHeaderName"></div>
                     <div class="chat-user-status" id="chatHeaderStatus">offline</div>
                 </div>
-                <div class="chat-header-actions">
-                    <button class="icon-btn" title="User info">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    </button>
-                </div>
             </div>
 
-            <!-- Messages -->
-            <div class="messages-area" id="messagesArea">
-                <!-- Messages loaded here -->
-            </div>
+            <div class="messages-area" id="messagesArea"></div>
 
-            <!-- Input -->
             <div class="chat-input-area" id="chatInputArea">
                 <div class="message-input-wrapper">
-                    <input type="text" id="messageInput" placeholder="Type a message..." onkeydown="handleMessageKeydown(event)" autocomplete="off">
+                    <input type="text" id="messageInput" placeholder="Type a message..." onkeydown="handleMsgKey(event)" autocomplete="off">
                 </div>
                 <button class="send-btn" onclick="sendMessage()">
                     <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
             </div>
 
-            <!-- Empty State -->
             <div class="empty-state" id="emptyState">
                 <svg class="illustration" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="100" cy="100" r="80" fill="#E8F0FE" opacity="0.6"/>
-                    <rect x="50" y="65" width="100" height="70" rx="16" fill="#4F8EF7" opacity="0.15"/>
-                    <rect x="60" y="80" width="60" height="10" rx="5" fill="#4F8EF7" opacity="0.4"/>
-                    <rect x="60" y="96" width="80" height="10" rx="5" fill="#4F8EF7" opacity="0.3"/>
-                    <rect x="60" y="112" width="45" height="10" rx="5" fill="#4F8EF7" opacity="0.2"/>
-                    <circle cx="145" cy="68" r="20" fill="white" stroke="#4F8EF7" stroke-width="3" opacity="0.8"/>
-                    <path d="M138 68 L144 74 L153 62" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                    <rect x="45" y="60" width="110" height="75" rx="18" fill="#4F8EF7" opacity="0.12"/>
+                    <rect x="58" y="78" width="65" height="10" rx="5" fill="#4F8EF7" opacity="0.5"/>
+                    <rect x="58" y="95" width="85" height="10" rx="5" fill="#4F8EF7" opacity="0.35"/>
+                    <rect x="58" y="112" width="50" height="10" rx="5" fill="#4F8EF7" opacity="0.2"/>
+                    <circle cx="148" cy="65" r="22" fill="white" stroke="#4F8EF7" stroke-width="3" opacity="0.9"/>
+                    <path d="M140 65 L147 72 L157 58" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <h3>Start a Conversation</h3>
-                <p>Select a contact from the sidebar or search for users to begin your conversation journey.</p>
+                <h3>Welcome to ChatFlow</h3>
+                <p>Select a conversation or browse people to start a new chat. Accept requests to unlock messaging.</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ===== INCOMING REQUEST MODAL ===== -->
+<!-- Incoming Request Modal -->
 <div class="modal-overlay" id="incomingRequestModal">
     <div class="modal">
         <div class="modal-icon">
             <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
-        <h3>Chat Request!</h3>
+        <h3>New Chat Request!</h3>
         <p id="incomingRequestText">Someone wants to chat with you.</p>
         <div class="modal-actions">
             <button class="btn-accept" onclick="handleIncomingRequest(true)">✓ Accept</button>
@@ -1285,24 +1409,16 @@
     </div>
 </div>
 
-<!-- ===== REQUESTS LIST MODAL ===== -->
-<div class="modal-overlay" id="requestsListModal">
-    <div class="modal requests-modal">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-            <h3 style="margin:0;">Chat Requests</h3>
-            <button onclick="closeRequestsModal()" style="width:32px;height:32px;border:none;background:var(--bg);border-radius:8px;cursor:pointer;font-size:16px;color:var(--text-secondary);">✕</button>
-        </div>
-        <div id="requestsList" style="max-height:360px;overflow-y:auto;">
-            <p style="color:var(--text-light);font-size:14px;text-align:center;padding:20px;">No pending requests</p>
-        </div>
-    </div>
-</div>
-
-<!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, set, get, push, onValue, off, update, remove, serverTimestamp, query, orderByChild, equalTo, onDisconnect } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import {
+    getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    signOut, onAuthStateChanged
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import {
+    getDatabase, ref, set, get, push, onValue, off,
+    update, remove, serverTimestamp, onDisconnect
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const firebaseConfig = {
     apiKey: "AIzaSyBrISKBG_-CgSy_xp01cjZj27P8ZSblVPA",
@@ -1327,91 +1443,77 @@ let messagesListener = null;
 let contactsListener = null;
 let requestsListener = null;
 let presenceListener = null;
-let allUsers = {};
-let pendingIncomingRequest = null;
-let avatarColors = ['alt1', 'alt2', 'alt3', 'alt4', 'alt5', ''];
+let worldUsersListener = null;
+let allUsersData = {};
+let pendingRequest = null;
+let myConversations = {};
+let mySentRequests = {};
+let popupRequest = null;
 
-// ===== UTILS =====
+// ===== HELPERS =====
 function getAvatarClass(username) {
-    if (!username) return '';
-    const idx = username.charCodeAt(0) % avatarColors.length;
-    return avatarColors[idx];
+    if (!username) return 'ca0';
+    return 'ca' + (username.charCodeAt(0) % 8);
 }
 
-function getInitials(username) {
-    if (!username) return '?';
-    return username.charAt(0).toUpperCase();
+function getInitial(username) {
+    return username ? username.charAt(0).toUpperCase() : '?';
 }
 
-function getChatId(uid1, uid2) {
-    return [uid1, uid2].sort().join('_');
+function getChatId(a, b) { return [a, b].sort().join('_'); }
+
+function fmtTime(ts) {
+    if (!ts) return '';
+    return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-function formatTime(timestamp) {
-    if (!timestamp) return '';
-    const date = new Date(timestamp);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function fmtDateLabel(ts) {
+    if (!ts) return '';
+    const d = new Date(ts), today = new Date(), yest = new Date();
+    yest.setDate(today.getDate() - 1);
+    if (d.toDateString() === today.toDateString()) return 'Today';
+    if (d.toDateString() === yest.toDateString()) return 'Yesterday';
+    return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function formatDateLabel(timestamp) {
-    if (!timestamp) return '';
-    const date = new Date(timestamp);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    if (date.toDateString() === today.toDateString()) return 'Today';
-    if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+function esc(s) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
 }
 
 // ===== TOAST =====
 window.showToast = function(title, message, type = 'info') {
-    const container = document.getElementById('toastContainer');
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
     const icons = {
         success: `<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
         error: `<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
-        warning: `<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+        warning: `<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>`,
         info: `<svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
     };
-
-    toast.innerHTML = `
-        ${icons[type] || icons.info}
-        <div class="toast-content">
-            <div class="toast-title">${title}</div>
-            ${message ? `<div class="toast-message">${message}</div>` : ''}
-        </div>
-        <svg class="toast-close" viewBox="0 0 24 24" onclick="this.parentElement.remove()" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    `;
-    container.appendChild(toast);
+    t.innerHTML = `${icons[type]||icons.info}<div class="toast-content"><div class="toast-title">${title}</div>${message?`<div class="toast-message">${message}</div>`:''}</div><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+    c.appendChild(t);
     setTimeout(() => {
-        toast.style.animation = 'toastOut 0.4s ease forwards';
-        setTimeout(() => toast.remove(), 400);
+        t.style.animation = 'toastOut 0.4s ease forwards';
+        setTimeout(() => t.remove(), 400);
     }, 4000);
 };
 
-// ===== AUTH TAB SWITCH =====
+// ===== AUTH TABS =====
 window.switchTab = function(tab) {
-    const loginForm = document.getElementById('loginForm');
-    const signupForm = document.getElementById('signupForm');
-    const loginTab = document.getElementById('loginTab');
-    const signupTab = document.getElementById('signupTab');
-
     clearErrors();
-
+    const lf = document.getElementById('loginForm');
+    const sf = document.getElementById('signupForm');
+    const lt = document.getElementById('loginTabBtn');
+    const st = document.getElementById('signupTabBtn');
     if (tab === 'login') {
-        loginForm.style.display = 'block';
-        signupForm.style.display = 'none';
-        loginTab.classList.add('active');
-        signupTab.classList.remove('active');
+        lf.style.display = 'block'; sf.style.display = 'none';
+        lt.classList.add('active'); st.classList.remove('active');
     } else {
-        loginForm.style.display = 'none';
-        signupForm.style.display = 'block';
-        loginTab.classList.remove('active');
-        signupTab.classList.add('active');
+        lf.style.display = 'none'; sf.style.display = 'block';
+        lt.classList.remove('active'); st.classList.add('active');
     }
 };
 
@@ -1422,20 +1524,32 @@ function clearErrors() {
     });
 }
 
-function showError(id, msg) {
+function showFieldError(id, msg) {
     const el = document.getElementById(id);
     if (el) { el.textContent = '⚠ ' + msg; el.style.display = 'flex'; }
 }
 
-function setLoading(formType, loading) {
-    const btn = document.getElementById(formType + 'Btn');
-    const text = document.getElementById(formType + 'BtnText');
+// ===== BUTTON LOADING STATES =====
+function setLoginLoading(loading) {
+    const btn = document.getElementById('loginBtn');
+    const txt = document.getElementById('loginBtnText');
     if (loading) {
-        btn.innerHTML = '<div class="spinner"></div>';
         btn.disabled = true;
+        btn.innerHTML = '<div class="btn-spinner"></div><span class="btn-text">Signing In...</span>';
     } else {
-        btn.innerHTML = `<span id="${formType}BtnText">${formType === 'login' ? 'Sign In' : 'Create Account'}</span>`;
         btn.disabled = false;
+        btn.innerHTML = '<span class="btn-text" id="loginBtnText">Sign In</span>';
+    }
+}
+
+function setSignupLoading(loading) {
+    const btn = document.getElementById('signupBtn');
+    if (loading) {
+        btn.disabled = true;
+        btn.innerHTML = '<div class="btn-spinner"></div><span class="btn-text">Creating Account...</span>';
+    } else {
+        btn.disabled = false;
+        btn.innerHTML = '<span class="btn-text" id="signupBtnText">Create Account</span>';
     }
 }
 
@@ -1443,66 +1557,39 @@ function setLoading(formType, loading) {
 window.handleSignup = async function(e) {
     e.preventDefault();
     clearErrors();
-
     const username = document.getElementById('signupUsername').value.trim();
     const password = document.getElementById('signupPassword').value;
 
     let valid = true;
-    if (!username || username.length < 3) {
-        showError('signupUsernameError', 'Username must be at least 3 characters');
-        valid = false;
-    }
-    if (!/^[a-zA-Z0-9_]+$/.test(username)) {
-        showError('signupUsernameError', 'Username can only contain letters, numbers and underscores');
-        valid = false;
-    }
-    if (!password || password.length < 6) {
-        showError('signupPasswordError', 'Password must be at least 6 characters');
-        valid = false;
-    }
+    if (!username || username.length < 3) { showFieldError('signupUsernameError', 'Username must be at least 3 characters'); valid = false; }
+    else if (!/^[a-zA-Z0-9_]+$/.test(username)) { showFieldError('signupUsernameError', 'Letters, numbers and underscores only'); valid = false; }
+    if (!password || password.length < 6) { showFieldError('signupPasswordError', 'Password must be at least 6 characters'); valid = false; }
     if (!valid) return;
 
-    setLoading('signup', true);
-    document.getElementById('authLoading').style.display = 'flex';
-
+    setSignupLoading(true);
     try {
-        // Check if username already exists
-        const usernamesRef = ref(db, 'usernames/' + username.toLowerCase());
-        const usernameSnapshot = await get(usernamesRef);
-
-        if (usernameSnapshot.exists()) {
-            showError('signupUsernameError', 'Username already taken. Please choose another.');
-            setLoading('signup', false);
-            document.getElementById('authLoading').style.display = 'none';
+        const snap = await get(ref(db, 'usernames/' + username.toLowerCase()));
+        if (snap.exists()) {
+            showFieldError('signupUsernameError', 'Username already taken. Choose another.');
+            setSignupLoading(false);
             return;
         }
-
-        const email = username.toLowerCase() + '@chatflow.app';
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const uid = userCredential.user.uid;
-
-        // Save user data
+        const email = username.toLowerCase() + '@chatflow.internal';
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const uid = cred.user.uid;
         await set(ref(db, 'users/' + uid), {
-            username: username,
-            usernameLower: username.toLowerCase(),
-            uid: uid,
-            createdAt: Date.now(),
-            online: true,
-            lastSeen: Date.now()
+            username, usernameLower: username.toLowerCase(),
+            uid, createdAt: Date.now(), online: true, lastSeen: Date.now()
         });
-
-        // Reserve username
         await set(ref(db, 'usernames/' + username.toLowerCase()), uid);
-
-        showToast('Welcome!', 'Account created successfully!', 'success');
+        showToast('Welcome!', 'Account created! You are now logged in.', 'success');
     } catch (err) {
         console.error(err);
-        let msg = 'An error occurred. Please try again.';
-        if (err.code === 'auth/email-already-in-use') msg = 'This username is already registered.';
+        let msg = 'Something went wrong. Please try again.';
+        if (err.code === 'auth/email-already-in-use') msg = 'Username already registered.';
         if (err.code === 'auth/weak-password') msg = 'Password is too weak.';
-        showError('signupError', msg);
-        setLoading('signup', false);
-        document.getElementById('authLoading').style.display = 'none';
+        showFieldError('signupError', msg);
+        setSignupLoading(false);
     }
 };
 
@@ -1510,599 +1597,533 @@ window.handleSignup = async function(e) {
 window.handleLogin = async function(e) {
     e.preventDefault();
     clearErrors();
-
     const username = document.getElementById('loginUsername').value.trim();
     const password = document.getElementById('loginPassword').value;
 
     let valid = true;
-    if (!username) { showError('loginUsernameError', 'Please enter your username'); valid = false; }
-    if (!password) { showError('loginPasswordError', 'Please enter your password'); valid = false; }
+    if (!username) { showFieldError('loginUsernameError', 'Please enter your username'); valid = false; }
+    if (!password) { showFieldError('loginPasswordError', 'Please enter your password'); valid = false; }
     if (!valid) return;
 
-    setLoading('login', true);
-    document.getElementById('authLoading').style.display = 'flex';
-
+    setLoginLoading(true);
     try {
-        const email = username.toLowerCase() + '@chatflow.app';
+        const email = username.toLowerCase() + '@chatflow.internal';
         await signInWithEmailAndPassword(auth, email, password);
-        showToast('Welcome back!', 'Logged in successfully', 'success');
+        showToast('Welcome back!', `Hello ${username}!`, 'success');
     } catch (err) {
         console.error(err);
         let msg = 'Invalid username or password.';
-        if (err.code === 'auth/user-not-found') msg = 'No account found with this username.';
-        if (err.code === 'auth/wrong-password') msg = 'Incorrect password.';
-        if (err.code === 'auth/too-many-requests') msg = 'Too many failed attempts. Try again later.';
-        showError('loginError', msg);
-        setLoading('login', false);
-        document.getElementById('authLoading').style.display = 'none';
+        if (err.code === 'auth/user-not-found') msg = 'No account with this username.';
+        if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'Incorrect password.';
+        if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Please wait.';
+        showFieldError('loginError', msg);
+        setLoginLoading(false);
     }
 };
 
 // ===== LOGOUT =====
 window.handleLogout = async function() {
     if (currentUser) {
-        await update(ref(db, 'users/' + currentUser.uid), { online: false, lastSeen: Date.now() });
+        try { await update(ref(db, 'users/' + currentUser.uid), { online: false, lastSeen: Date.now() }); } catch(e) {}
     }
-    cleanupListeners();
+    cleanupAll();
     await signOut(auth);
-    showToast('Goodbye!', 'Logged out successfully', 'info');
+    showToast('Goodbye!', 'You have been logged out.', 'info');
 };
 
 // ===== AUTH STATE =====
 onAuthStateChanged(auth, async (user) => {
     if (user) {
         currentUser = user;
-        document.getElementById('authLoading').style.display = 'none';
+        setLoginLoading(false);
+        setSignupLoading(false);
         document.getElementById('authSection').style.display = 'none';
         document.getElementById('appSection').style.display = 'block';
 
-        // Get user data
-        const userSnap = await get(ref(db, 'users/' + user.uid));
-        if (userSnap.exists()) {
-            const userData = userSnap.val();
-            currentUsername = userData.username;
+        const snap = await get(ref(db, 'users/' + user.uid));
+        if (!snap.exists()) { await signOut(auth); return; }
 
-            // Update online status
-            await update(ref(db, 'users/' + user.uid), { online: true, lastSeen: Date.now() });
+        const data = snap.val();
+        currentUsername = data.username;
 
-            // Setup disconnect handler
-            onDisconnect(ref(db, 'users/' + user.uid)).update({ online: false, lastSeen: serverTimestamp() });
+        await update(ref(db, 'users/' + user.uid), { online: true, lastSeen: Date.now() });
+        onDisconnect(ref(db, 'users/' + user.uid)).update({ online: false, lastSeen: serverTimestamp() });
 
-            // Update UI
-            document.getElementById('sidebarUsername').textContent = currentUsername;
-            const avatarEl = document.getElementById('sidebarAvatar');
-            avatarEl.innerHTML = getInitials(currentUsername) + '<div class="online-dot"></div>';
+        const av = document.getElementById('sidebarAvatar');
+        av.innerHTML = getInitial(currentUsername) + '<div class="online-dot"></div>';
+        document.getElementById('sidebarUsername').textContent = currentUsername;
 
-            // Load all users for search
-            loadAllUsers();
-            // Setup contacts/conversations listener
-            setupContactsListener();
-            // Setup requests listener
-            setupRequestsListener();
-        }
+        initListeners();
     } else {
         currentUser = null;
         currentUsername = null;
-        currentChatPartner = null;
-        currentChatId = null;
         document.getElementById('authSection').style.display = 'flex';
         document.getElementById('appSection').style.display = 'none';
-        resetUI();
+        resetAppUI();
     }
 });
 
-function cleanupListeners() {
-    if (messagesListener) { off(messagesListener); messagesListener = null; }
-    if (contactsListener) { off(contactsListener); contactsListener = null; }
-    if (requestsListener) { off(requestsListener); requestsListener = null; }
-    if (presenceListener) { off(presenceListener); presenceListener = null; }
+function cleanupAll() {
+    if (messagesListener) { try { off(messagesListener); } catch(e){} messagesListener = null; }
+    if (contactsListener) { try { off(contactsListener); } catch(e){} contactsListener = null; }
+    if (requestsListener) { try { off(requestsListener); } catch(e){} requestsListener = null; }
+    if (presenceListener) { try { off(presenceListener); } catch(e){} presenceListener = null; }
+    if (worldUsersListener) { try { off(worldUsersListener); } catch(e){} worldUsersListener = null; }
 }
 
-function resetUI() {
-    document.getElementById('contactsList').innerHTML = `
-        <div class="sidebar-empty">
-            <div class="emoji">💬</div>
-            <p>No conversations yet. Search for users to start chatting!</p>
-        </div>
-    `;
+function resetAppUI() {
+    currentChatPartner = null;
+    currentChatId = null;
     document.getElementById('chatHeader').classList.remove('show');
     document.getElementById('messagesArea').classList.remove('show');
     document.getElementById('chatInputArea').classList.remove('show');
     document.getElementById('emptyState').style.display = 'flex';
     document.getElementById('messagesArea').innerHTML = '';
+    document.getElementById('newRequestPopup').classList.remove('show');
 }
 
-// ===== LOAD ALL USERS =====
-async function loadAllUsers() {
-    const usersRef = ref(db, 'users');
-    onValue(usersRef, (snap) => {
-        allUsers = {};
+// ===== INIT =====
+function initListeners() {
+    listenContacts();
+    listenRequests();
+    listenWorldUsers();
+}
+
+// ===== WORLD USERS =====
+function listenWorldUsers() {
+    const r = ref(db, 'users');
+    worldUsersListener = r;
+    onValue(r, (snap) => {
+        allUsersData = {};
         if (snap.exists()) {
-            snap.forEach((child) => {
-                const data = child.val();
-                if (data.uid !== currentUser.uid) {
-                    allUsers[data.uid] = data;
-                }
+            snap.forEach(ch => {
+                const d = ch.val();
+                if (d.uid !== currentUser.uid) allUsersData[d.uid] = d;
             });
         }
+        renderWorldUsers();
     });
 }
 
-// ===== SEARCH =====
-window.handleSearch = function(query) {
-    const resultsEl = document.getElementById('searchResults');
-    if (!query || query.length < 1) {
-        resultsEl.classList.remove('show');
+function renderWorldUsers() {
+    const el = document.getElementById('worldUsersList');
+    const users = Object.values(allUsersData);
+
+    const badge = document.getElementById('worldCountBadge');
+    if (users.length > 0) {
+        badge.style.display = 'inline-flex';
+        badge.textContent = users.length;
+    } else {
+        badge.style.display = 'none';
+    }
+
+    if (users.length === 0) {
+        el.innerHTML = `<div class="sidebar-empty"><div class="emoji">🌍</div><p>No other users yet. Invite friends!</p></div>`;
         return;
     }
 
-    const matches = Object.values(allUsers).filter(u =>
-        u.username && u.username.toLowerCase().includes(query.toLowerCase())
-    ).slice(0, 8);
+    users.sort((a,b) => (b.online?1:0) - (a.online?1:0));
 
-    if (matches.length === 0) {
-        resultsEl.innerHTML = '<div class="search-result-item" style="color:var(--text-light);justify-content:center;">No users found</div>';
-        resultsEl.classList.add('show');
-        return;
-    }
+    el.innerHTML = users.map(u => {
+        const isOnline = u.online === true;
+        const chatId = getChatId(currentUser.uid, u.uid);
+        const isConnected = myConversations[u.uid];
+        const sentReq = mySentRequests[u.uid];
 
-    resultsEl.innerHTML = matches.map(u => `
-        <div class="search-result-item" onclick="handleUserClick('${u.uid}', '${u.username}')">
-            <div class="contact-avatar ${getAvatarClass(u.username)}" style="width:32px;height:32px;font-size:13px;">${getInitials(u.username)}</div>
-            <span class="name">${u.username}</span>
-            <span class="action-hint">Chat →</span>
-        </div>
-    `).join('');
-    resultsEl.classList.add('show');
-};
+        let btnLabel, btnClass;
+        if (isConnected) { btnLabel = '💬 Chat'; btnClass = 'connected'; }
+        else if (sentReq) { btnLabel = '⏳ Pending'; btnClass = 'sent'; }
+        else { btnLabel = '+ Connect'; btnClass = ''; }
 
-// Close search on outside click
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-bar')) {
-        document.getElementById('searchResults').classList.remove('show');
-    }
-});
-
-// ===== HANDLE USER CLICK FROM SEARCH =====
-window.handleUserClick = async function(uid, username) {
-    document.getElementById('searchResults').classList.remove('show');
-    document.getElementById('searchInput').value = '';
-
-    // Check if already connected
-    const chatId = getChatId(currentUser.uid, uid);
-    const chatRef = ref(db, 'chats/' + chatId);
-    const chatSnap = await get(chatRef);
-
-    if (chatSnap.exists() && chatSnap.val().status === 'accepted') {
-        // Already connected, open chat
-        openChat(uid, username);
-        return;
-    }
-
-    // Check if request already sent
-    const requestRef = ref(db, 'requests/' + uid + '/' + currentUser.uid);
-    const requestSnap = await get(requestRef);
-
-    if (requestSnap.exists()) {
-        showToast('Request Pending', `You already sent a request to ${username}`, 'warning');
-        return;
-    }
-
-    // Check if they sent us a request
-    const incomingRef = ref(db, 'requests/' + currentUser.uid + '/' + uid);
-    const incomingSnap = await get(incomingRef);
-
-    if (incomingSnap.exists()) {
-        showToast('Pending Request', `${username} sent you a request! Check your notifications.`, 'info');
-        return;
-    }
-
-    // Send chat request
-    await sendChatRequest(uid, username);
-};
-
-// ===== SEND CHAT REQUEST =====
-async function sendChatRequest(toUid, toUsername) {
-    try {
-        await set(ref(db, 'requests/' + toUid + '/' + currentUser.uid), {
-            fromUid: currentUser.uid,
-            fromUsername: currentUsername,
-            toUid: toUid,
-            toUsername: toUsername,
-            timestamp: Date.now(),
-            status: 'pending'
-        });
-
-        showToast('Request Sent!', `Chat request sent to ${toUsername}`, 'success');
-    } catch (err) {
-        console.error(err);
-        showToast('Error', 'Failed to send request. Try again.', 'error');
-    }
+        return `
+        <div class="world-user-item">
+            <div class="contact-avatar ${getAvatarClass(u.username)}" style="width:42px;height:42px;font-size:16px;position:relative;">
+                ${getInitial(u.username)}
+                ${isOnline ? '<div class="contact-online-dot"></div>' : ''}
+            </div>
+            <div class="world-user-info">
+                <div class="world-user-name">${esc(u.username)}</div>
+                <div class="world-user-status ${isOnline?'online':'offline'}">${isOnline?'● Online':'○ Offline'}</div>
+            </div>
+            <button class="connect-btn ${btnClass}" onclick="worldUserAction('${u.uid}','${esc(u.username)}','${btnClass}')">${btnLabel}</button>
+        </div>`;
+    }).join('');
 }
 
-// ===== SETUP REQUESTS LISTENER =====
-function setupRequestsListener() {
-    const reqRef = ref(db, 'requests/' + currentUser.uid);
-    requestsListener = reqRef;
+window.worldUserAction = function(uid, username, btnClass) {
+    if (btnClass === 'connected') {
+        openChat(uid, username);
+        switchSidebarTab('chats');
+    } else if (btnClass === 'sent') {
+        showToast('Pending', `Request already sent to ${username}`, 'warning');
+    } else {
+        sendChatRequest(uid, username);
+    }
+};
 
-    onValue(reqRef, (snap) => {
+// ===== CONTACTS =====
+function listenContacts() {
+    const r = ref(db, 'conversations/' + currentUser.uid);
+    contactsListener = r;
+    onValue(r, snap => {
+        myConversations = {};
+        const el = document.getElementById('contactsList');
+        if (!snap.exists()) {
+            el.innerHTML = `<div class="sidebar-empty"><div class="emoji">💬</div><p>No conversations yet.<br>Browse People to connect!</p></div>`;
+            renderWorldUsers();
+            return;
+        }
+        const convs = [];
+        snap.forEach(ch => { const d = ch.val(); myConversations[d.uid] = d; convs.push(d); });
+        convs.sort((a,b) => (b.lastMessageTime||0) - (a.lastMessageTime||0));
+
+        el.innerHTML = convs.map(c => `
+            <div class="contact-item ${currentChatPartner?.uid === c.uid ? 'active' : ''}" id="ci_${c.uid}" onclick="openChat('${c.uid}','${esc(c.username)}')">
+                <div class="contact-avatar ${getAvatarClass(c.username)}" style="position:relative;">
+                    ${getInitial(c.username)}
+                    ${allUsersData[c.uid]?.online ? '<div class="contact-online-dot"></div>' : ''}
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">${esc(c.username)}</div>
+                    <div class="contact-preview">${c.lastMessage ? esc(c.lastMessage) : 'No messages yet'}</div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    <div class="contact-time">${c.lastMessageTime ? fmtTime(c.lastMessageTime) : ''}</div>
+                    ${c.unread > 0 ? `<div class="unread-badge">${c.unread}</div>` : ''}
+                </div>
+            </div>`).join('');
+
+        renderWorldUsers();
+    });
+}
+
+// ===== REQUESTS =====
+function listenRequests() {
+    const r = ref(db, 'requests/' + currentUser.uid);
+    requestsListener = r;
+    onValue(r, snap => {
         const badge = document.getElementById('requestsBadge');
+        const tabBadge = document.getElementById('requestsTabBadge');
+        const listEl = document.getElementById('incomingRequestsList');
+
         if (!snap.exists()) {
             badge.style.display = 'none';
+            tabBadge.style.display = 'none';
+            listEl.innerHTML = `<div class="sidebar-empty"><div class="emoji">📨</div><p>No pending requests</p></div>`;
+            pendingRequest = null;
             return;
         }
 
-        const requests = [];
-        snap.forEach((child) => {
-            requests.push({ id: child.key, ...child.val() });
-        });
+        const reqs = [];
+        snap.forEach(ch => reqs.push({ id: ch.key, ...ch.val() }));
 
-        if (requests.length > 0) {
-            badge.style.display = 'flex';
-            badge.textContent = requests.length;
+        badge.textContent = reqs.length;
+        badge.style.display = reqs.length > 0 ? 'flex' : 'none';
+        tabBadge.textContent = reqs.length;
+        tabBadge.style.display = reqs.length > 0 ? 'inline-flex' : 'none';
 
-            // Show incoming request notification for newest
-            const newest = requests[requests.length - 1];
-            if (newest && !pendingIncomingRequest) {
-                pendingIncomingRequest = newest;
-                document.getElementById('incomingRequestText').textContent = `${newest.fromUsername} wants to chat with you!`;
-                document.getElementById('incomingRequestModal').classList.add('show');
-            }
-        } else {
-            badge.style.display = 'none';
-            pendingIncomingRequest = null;
+        listEl.innerHTML = reqs.map(r => `
+            <div class="request-item" id="ri_${r.fromUid}">
+                <div class="contact-avatar ${getAvatarClass(r.fromUsername)}" style="width:44px;height:44px;font-size:17px;flex-shrink:0;">
+                    ${getInitial(r.fromUsername)}
+                </div>
+                <div class="req-info">
+                    <div class="req-name">${esc(r.fromUsername)}</div>
+                    <div class="req-text">Wants to chat with you</div>
+                </div>
+                <div class="req-actions">
+                    <button class="req-btn accept" onclick="acceptReq('${r.fromUid}','${esc(r.fromUsername)}')">✓</button>
+                    <button class="req-btn decline" onclick="declineReq('${r.fromUid}','${esc(r.fromUsername)}')">✕</button>
+                </div>
+            </div>`).join('');
+
+        // Show popup for newest request
+        const newest = reqs[reqs.length - 1];
+        if (newest && (!pendingRequest || pendingRequest.fromUid !== newest.fromUid)) {
+            pendingRequest = newest;
+            showNewRequestPopup(newest);
         }
+    });
+
+    // Track sent requests
+    const sentRef = ref(db, 'sentRequests/' + currentUser.uid);
+    onValue(sentRef, snap => {
+        mySentRequests = {};
+        if (snap.exists()) snap.forEach(ch => { mySentRequests[ch.key] = ch.val(); });
+        renderWorldUsers();
     });
 }
 
-// ===== HANDLE INCOMING REQUEST =====
-window.handleIncomingRequest = async function(accept) {
-    if (!pendingIncomingRequest) return;
+function showNewRequestPopup(req) {
+    popupRequest = req;
+    document.getElementById('popupMsg').textContent = `${req.fromUsername} wants to chat with you!`;
+    document.getElementById('newRequestPopup').classList.add('show');
+}
 
-    const req = pendingIncomingRequest;
-    pendingIncomingRequest = null;
-    document.getElementById('incomingRequestModal').classList.remove('show');
-
-    if (accept) {
-        await acceptRequest(req.fromUid, req.fromUsername);
-    } else {
-        await remove(ref(db, 'requests/' + currentUser.uid + '/' + req.fromUid));
-        showToast('Request Declined', `Declined chat request from ${req.fromUsername}`, 'info');
-    }
+document.getElementById('popupAcceptBtn').onclick = async function() {
+    if (!popupRequest) return;
+    const r = popupRequest;
+    popupRequest = null;
+    document.getElementById('newRequestPopup').classList.remove('show');
+    await acceptReqInternal(r.fromUid, r.fromUsername);
 };
 
-async function acceptRequest(fromUid, fromUsername) {
+document.getElementById('popupDeclineBtn').onclick = async function() {
+    if (!popupRequest) return;
+    const r = popupRequest;
+    popupRequest = null;
+    document.getElementById('newRequestPopup').classList.remove('show');
+    await remove(ref(db, 'requests/' + currentUser.uid + '/' + r.fromUid));
+    showToast('Declined', `Declined request from ${r.fromUsername}`, 'info');
+};
+
+document.getElementById('popupCloseBtn').onclick = function() {
+    document.getElementById('newRequestPopup').classList.remove('show');
+    popupRequest = null;
+};
+
+window.acceptReq = async function(uid, username) {
+    document.getElementById('ri_' + uid)?.remove();
+    await acceptReqInternal(uid, username);
+};
+
+window.declineReq = async function(uid, username) {
+    document.getElementById('ri_' + uid)?.remove();
+    await remove(ref(db, 'requests/' + currentUser.uid + '/' + uid));
+    showToast('Declined', `Declined request from ${username}`, 'info');
+};
+
+async function acceptReqInternal(fromUid, fromUsername) {
     try {
         const chatId = getChatId(currentUser.uid, fromUid);
-
-        // Create chat
         await set(ref(db, 'chats/' + chatId), {
             participants: { [currentUser.uid]: true, [fromUid]: true },
-            status: 'accepted',
-            createdAt: Date.now(),
-            lastMessage: '',
-            lastMessageTime: Date.now()
+            status: 'accepted', createdAt: Date.now(),
+            lastMessage: '', lastMessageTime: Date.now()
         });
-
-        // Save to both users' conversations
-        await set(ref(db, 'conversations/' + currentUser.uid + '/' + fromUid), {
-            uid: fromUid,
-            username: fromUsername,
-            chatId: chatId,
-            lastMessage: '',
-            lastMessageTime: Date.now(),
-            unread: 0
-        });
-
-        await set(ref(db, 'conversations/' + fromUid + '/' + currentUser.uid), {
-            uid: currentUser.uid,
-            username: currentUsername,
-            chatId: chatId,
-            lastMessage: '',
-            lastMessageTime: Date.now(),
-            unread: 0
-        });
-
-        // Remove request
+        const base = { chatId, lastMessage: '', lastMessageTime: Date.now(), unread: 0 };
+        await set(ref(db, 'conversations/' + currentUser.uid + '/' + fromUid), { ...base, uid: fromUid, username: fromUsername });
+        await set(ref(db, 'conversations/' + fromUid + '/' + currentUser.uid), { ...base, uid: currentUser.uid, username: currentUsername });
         await remove(ref(db, 'requests/' + currentUser.uid + '/' + fromUid));
-
-        showToast('Request Accepted!', `You can now chat with ${fromUsername}`, 'success');
-    } catch (err) {
+        await remove(ref(db, 'sentRequests/' + fromUid + '/' + currentUser.uid));
+        showToast('Connected!', `You can now chat with ${fromUsername}!`, 'success');
+    } catch(err) {
         console.error(err);
         showToast('Error', 'Failed to accept request.', 'error');
     }
 }
 
-// ===== SHOW REQUESTS MODAL =====
-window.showRequestsModal = async function() {
-    const reqRef = ref(db, 'requests/' + currentUser.uid);
-    const snap = await get(reqRef);
-
-    const listEl = document.getElementById('requestsList');
-
-    if (!snap.exists()) {
-        listEl.innerHTML = '<p style="color:var(--text-light);font-size:14px;text-align:center;padding:20px;">No pending requests</p>';
-        document.getElementById('requestsListModal').classList.add('show');
-        return;
-    }
-
-    const requests = [];
-    snap.forEach((child) => requests.push({ id: child.key, ...child.val() }));
-
-    listEl.innerHTML = requests.map(req => `
-        <div class="request-item" id="reqItem_${req.fromUid}">
-            <div class="contact-avatar ${getAvatarClass(req.fromUsername)}" style="width:42px;height:42px;font-size:16px;flex-shrink:0;">${getInitials(req.fromUsername)}</div>
-            <div class="req-info">
-                <div class="req-name">${req.fromUsername}</div>
-                <div class="req-text">Wants to chat with you</div>
-            </div>
-            <div class="req-actions">
-                <button class="req-btn accept" onclick="acceptRequestFromList('${req.fromUid}', '${req.fromUsername}')">✓</button>
-                <button class="req-btn decline" onclick="declineRequestFromList('${req.fromUid}', '${req.fromUsername}')">✕</button>
-            </div>
-        </div>
-    `).join('');
-
-    document.getElementById('requestsListModal').classList.add('show');
-};
-
-window.acceptRequestFromList = async function(fromUid, fromUsername) {
-    await acceptRequest(fromUid, fromUsername);
-    document.getElementById('reqItem_' + fromUid)?.remove();
-    const listEl = document.getElementById('requestsList');
-    if (!listEl.children.length || listEl.innerHTML.trim() === '') {
-        listEl.innerHTML = '<p style="color:var(--text-light);font-size:14px;text-align:center;padding:20px;">No pending requests</p>';
+// ===== MODAL INCOMING =====
+window.handleIncomingRequest = async function(accept) {
+    if (!pendingRequest) return;
+    const r = pendingRequest;
+    pendingRequest = null;
+    document.getElementById('incomingRequestModal').classList.remove('show');
+    if (accept) { await acceptReqInternal(r.fromUid, r.fromUsername); }
+    else {
+        await remove(ref(db, 'requests/' + currentUser.uid + '/' + r.fromUid));
+        showToast('Declined', `Declined request from ${r.fromUsername}`, 'info');
     }
 };
 
-window.declineRequestFromList = async function(fromUid, fromUsername) {
-    await remove(ref(db, 'requests/' + currentUser.uid + '/' + fromUid));
-    document.getElementById('reqItem_' + fromUid)?.remove();
-    showToast('Declined', `Declined request from ${fromUsername}`, 'info');
-    const listEl = document.getElementById('requestsList');
-    if (!listEl.children.length || listEl.innerHTML.trim() === '') {
-        listEl.innerHTML = '<p style="color:var(--text-light);font-size:14px;text-align:center;padding:20px;">No pending requests</p>';
+// ===== SEARCH =====
+window.handleSearch = function(q) {
+    const el = document.getElementById('searchResults');
+    if (!q || q.length < 1) { el.classList.remove('show'); return; }
+
+    const matches = Object.values(allUsersData)
+        .filter(u => u.username && u.username.toLowerCase().includes(q.toLowerCase()))
+        .slice(0, 8);
+
+    if (!matches.length) {
+        el.innerHTML = '<div class="search-result-item" style="color:var(--text-light);">No users found</div>';
+        el.classList.add('show'); return;
     }
+
+    el.innerHTML = matches.map(u => {
+        const isOnline = u.online === true;
+        const connected = myConversations[u.uid];
+        return `<div class="search-result-item" onclick="searchUserClick('${u.uid}','${esc(u.username)}')">
+            <div class="contact-avatar ${getAvatarClass(u.username)}" style="width:32px;height:32px;font-size:13px;">${getInitial(u.username)}</div>
+            <span class="sname">${esc(u.username)}</span>
+            <span class="${isOnline ? 'online-label' : 'offline-label'}">${isOnline ? '● online' : '○ offline'}</span>
+            <span class="action-hint">${connected ? '💬' : '+'}</span>
+        </div>`;
+    }).join('');
+    el.classList.add('show');
 };
 
-window.closeRequestsModal = function() {
-    document.getElementById('requestsListModal').classList.remove('show');
+window.searchUserClick = async function(uid, username) {
+    document.getElementById('searchResults').classList.remove('show');
+    document.getElementById('searchInput').value = '';
+    if (myConversations[uid]) { openChat(uid, username); switchSidebarTab('chats'); return; }
+    if (mySentRequests[uid]) { showToast('Pending', `Request already sent to ${username}`, 'warning'); return; }
+
+    const incSnap = await get(ref(db, 'requests/' + currentUser.uid + '/' + uid));
+    if (incSnap.exists()) { showToast('Request Received', `${username} sent you a request!`, 'info'); return; }
+
+    sendChatRequest(uid, username);
 };
 
-// ===== SETUP CONTACTS LISTENER =====
-function setupContactsListener() {
-    const convRef = ref(db, 'conversations/' + currentUser.uid);
-    contactsListener = convRef;
+document.addEventListener('click', e => {
+    if (!e.target.closest('.search-wrapper')) {
+        document.getElementById('searchResults').classList.remove('show');
+    }
+});
 
-    onValue(convRef, (snap) => {
-        const listEl = document.getElementById('contactsList');
-
-        if (!snap.exists()) {
-            listEl.innerHTML = `
-                <div class="sidebar-empty">
-                    <div class="emoji">💬</div>
-                    <p>No conversations yet. Search for users to start chatting!</p>
-                </div>
-            `;
-            return;
-        }
-
-        const conversations = [];
-        snap.forEach((child) => conversations.push({ id: child.key, ...child.val() }));
-        conversations.sort((a, b) => (b.lastMessageTime || 0) - (a.lastMessageTime || 0));
-
-        listEl.innerHTML = conversations.map(conv => `
-            <div class="contact-item ${currentChatPartner && currentChatPartner.uid === conv.uid ? 'active' : ''}" 
-                 id="contact_${conv.uid}"
-                 onclick="openChat('${conv.uid}', '${conv.username}')">
-                <div class="contact-avatar ${getAvatarClass(conv.username)}">${getInitials(conv.username)}</div>
-                <div class="contact-info">
-                    <div class="contact-name">${conv.username}</div>
-                    <div class="contact-preview">${conv.lastMessage || 'No messages yet'}</div>
-                </div>
-                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                    <div class="contact-time">${conv.lastMessageTime ? formatTime(conv.lastMessageTime) : ''}</div>
-                    ${conv.unread > 0 ? `<div class="unread-badge">${conv.unread}</div>` : ''}
-                </div>
-            </div>
-        `).join('');
-    });
+// ===== SEND REQUEST =====
+async function sendChatRequest(toUid, toUsername) {
+    try {
+        await set(ref(db, 'requests/' + toUid + '/' + currentUser.uid), {
+            fromUid: currentUser.uid, fromUsername: currentUsername,
+            toUid, toUsername, timestamp: Date.now(), status: 'pending'
+        });
+        await set(ref(db, 'sentRequests/' + currentUser.uid + '/' + toUid), {
+            toUid, toUsername, timestamp: Date.now()
+        });
+        showToast('Request Sent!', `Chat request sent to ${toUsername}`, 'success');
+        renderWorldUsers();
+    } catch(err) {
+        console.error(err);
+        showToast('Error', 'Failed to send request.', 'error');
+    }
 }
+
+// ===== SIDEBAR TABS =====
+window.switchSidebarTab = function(tab) {
+    ['chats','world','requests'].forEach(t => {
+        document.getElementById('tab-' + t)?.classList.remove('active');
+        document.getElementById('panel-' + t)?.classList.remove('active');
+    });
+    document.getElementById('tab-' + tab)?.classList.add('active');
+    document.getElementById('panel-' + tab)?.classList.add('active');
+};
 
 // ===== OPEN CHAT =====
 window.openChat = async function(uid, username) {
-    // Close mobile sidebar
     if (window.innerWidth <= 768) {
         document.getElementById('sidebar').classList.add('hidden');
     }
 
-    // Cleanup previous listener
-    if (messagesListener) { off(messagesListener); messagesListener = null; }
-    if (presenceListener) { off(presenceListener); presenceListener = null; }
+    if (messagesListener) { try { off(messagesListener); } catch(e){} messagesListener = null; }
+    if (presenceListener) { try { off(presenceListener); } catch(e){} presenceListener = null; }
 
     currentChatPartner = { uid, username };
     currentChatId = getChatId(currentUser.uid, uid);
 
-    // Update active state
     document.querySelectorAll('.contact-item').forEach(el => el.classList.remove('active'));
-    const contactEl = document.getElementById('contact_' + uid);
-    if (contactEl) contactEl.classList.add('active');
+    document.getElementById('ci_' + uid)?.classList.add('active');
 
-    // Update header
-    const headerAvatar = document.getElementById('chatHeaderAvatar');
-    headerAvatar.className = `contact-avatar ${getAvatarClass(username)}`;
-    headerAvatar.textContent = getInitials(username);
+    const ha = document.getElementById('chatHeaderAvatar');
+    ha.className = `contact-avatar ${getAvatarClass(username)}`;
+    ha.style.cssText = 'width:40px;height:40px;font-size:15px;';
+    ha.textContent = getInitial(username);
 
     document.getElementById('chatHeaderName').textContent = username;
-    document.getElementById('chatHeaderStatus').textContent = 'Loading...';
+    document.getElementById('chatHeaderStatus').textContent = '...';
     document.getElementById('chatHeaderStatus').className = 'chat-user-status';
 
-    // Show chat UI
     document.getElementById('chatHeader').classList.add('show');
     document.getElementById('messagesArea').classList.add('show');
     document.getElementById('chatInputArea').classList.add('show');
     document.getElementById('emptyState').style.display = 'none';
 
-    // Loading state
-    const messagesArea = document.getElementById('messagesArea');
-    messagesArea.innerHTML = `
-        <div class="messages-loading">
-            <div class="loading-spinner"></div>
-            <p>Loading messages...</p>
-        </div>
-    `;
+    document.getElementById('messagesArea').innerHTML = `<div class="messages-loading"><div class="loading-spinner"></div><p>Loading messages...</p></div>`;
 
-    // Listen to presence
-    const presRef = ref(db, 'users/' + uid);
-    presenceListener = presRef;
-    onValue(presRef, (snap) => {
-        if (snap.exists()) {
-            const userData = snap.val();
-            const statusEl = document.getElementById('chatHeaderStatus');
-            if (userData.online) {
-                statusEl.textContent = '● Online';
-                statusEl.className = 'chat-user-status online';
-            } else {
-                const lastSeen = userData.lastSeen ? formatTime(userData.lastSeen) : '';
-                statusEl.textContent = lastSeen ? `Last seen ${lastSeen}` : 'Offline';
-                statusEl.className = 'chat-user-status';
-            }
+    // Presence
+    const pRef = ref(db, 'users/' + uid);
+    presenceListener = pRef;
+    onValue(pRef, snap => {
+        const s = document.getElementById('chatHeaderStatus');
+        if (snap.exists() && snap.val().online) {
+            s.textContent = '● Online now';
+            s.className = 'chat-user-status online';
+        } else {
+            const ls = snap.exists() && snap.val().lastSeen ? fmtTime(snap.val().lastSeen) : '';
+            s.textContent = ls ? `Last seen ${ls}` : 'Offline';
+            s.className = 'chat-user-status';
         }
     });
 
-    // Reset unread count
-    await update(ref(db, 'conversations/' + currentUser.uid + '/' + uid), { unread: 0 });
+    // Reset unread
+    try { await update(ref(db, 'conversations/' + currentUser.uid + '/' + uid), { unread: 0 }); } catch(e){}
 
-    // Listen to messages
-    setupMessagesListener();
-};
-
-// ===== MESSAGES LISTENER =====
-function setupMessagesListener() {
-    const msgRef = ref(db, 'messages/' + currentChatId);
-    messagesListener = msgRef;
-
-    onValue(msgRef, (snap) => {
-        const messagesArea = document.getElementById('messagesArea');
-
+    // Messages
+    const mRef = ref(db, 'messages/' + currentChatId);
+    messagesListener = mRef;
+    onValue(mRef, snap => {
+        const area = document.getElementById('messagesArea');
         if (!snap.exists()) {
-            messagesArea.innerHTML = `
-                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;">
-                    <div style="font-size:48px;margin-bottom:16px;">👋</div>
-                    <p style="color:var(--text-secondary);font-size:14px;">Say hello to ${currentChatPartner?.username}!</p>
-                </div>
-            `;
+            area.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;"><div style="font-size:48px;margin-bottom:16px;">👋</div><p style="color:var(--text-secondary);font-size:14px;">Say hello to ${esc(username)}!</p></div>`;
             return;
         }
 
-        const messages = [];
-        snap.forEach((child) => messages.push({ id: child.key, ...child.val() }));
-        messages.sort((a, b) => a.timestamp - b.timestamp);
+        const msgs = [];
+        snap.forEach(ch => msgs.push({ id: ch.key, ...ch.val() }));
+        msgs.sort((a,b) => a.timestamp - b.timestamp);
 
-        let html = '';
-        let lastDate = '';
-
-        messages.forEach((msg) => {
-            const dateLabel = formatDateLabel(msg.timestamp);
-            if (dateLabel !== lastDate) {
-                html += `<div class="message-date-divider"><span>${dateLabel}</span></div>`;
-                lastDate = dateLabel;
+        let html = '', lastDate = '';
+        msgs.forEach(m => {
+            const dl = fmtDateLabel(m.timestamp);
+            if (dl !== lastDate) {
+                html += `<div class="message-date-divider"><span>${dl}</span></div>`;
+                lastDate = dl;
             }
-
-            const isSent = msg.senderId === currentUser.uid;
-            const time = formatTime(msg.timestamp);
-
-            html += `
-                <div class="message-wrapper ${isSent ? 'sent' : 'received'}">
-                    <div class="message-bubble">
-                        <div class="message-text">${escapeHTML(msg.text)}</div>
-                        <div class="message-time">
-                            ${time}
-                            ${isSent ? `<svg class="msg-status" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
-                        </div>
+            const sent = m.senderId === currentUser.uid;
+            html += `<div class="message-wrapper ${sent?'sent':'received'}">
+                <div class="message-bubble">
+                    <div class="message-text">${esc(m.text)}</div>
+                    <div class="message-time">
+                        ${fmtTime(m.timestamp)}
+                        ${sent ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
                     </div>
                 </div>
-            `;
+            </div>`;
         });
 
-        messagesArea.innerHTML = html;
-        scrollToBottom();
+        area.innerHTML = html;
+        area.scrollTop = area.scrollHeight;
     });
-}
-
-function escapeHTML(str) {
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
-}
-
-function scrollToBottom() {
-    const area = document.getElementById('messagesArea');
-    area.scrollTop = area.scrollHeight;
-}
+};
 
 // ===== SEND MESSAGE =====
 window.sendMessage = async function() {
     const input = document.getElementById('messageInput');
     const text = input.value.trim();
-
     if (!text || !currentChatId || !currentChatPartner) return;
-
     input.value = '';
 
     try {
-        const msgRef = ref(db, 'messages/' + currentChatId);
-        const newMsgRef = push(msgRef);
-
-        await set(newMsgRef, {
-            text: text,
-            senderId: currentUser.uid,
-            senderUsername: currentUsername,
-            receiverId: currentChatPartner.uid,
-            timestamp: Date.now()
+        const mRef = ref(db, 'messages/' + currentChatId);
+        const newRef = push(mRef);
+        await set(newRef, {
+            text, senderId: currentUser.uid, senderUsername: currentUsername,
+            receiverId: currentChatPartner.uid, timestamp: Date.now()
         });
+        const upd = { lastMessage: text, lastMessageTime: Date.now() };
+        await update(ref(db, 'conversations/' + currentUser.uid + '/' + currentChatPartner.uid), upd);
 
-        // Update conversation last message
-        const updateData = {
-            lastMessage: text,
-            lastMessageTime: Date.now()
-        };
-
-        await update(ref(db, 'conversations/' + currentUser.uid + '/' + currentChatPartner.uid), updateData);
-
-        // Get receiver's unread count and increment
-        const receiverConvRef = ref(db, 'conversations/' + currentChatPartner.uid + '/' + currentUser.uid);
-        const receiverConvSnap = await get(receiverConvRef);
-        const currentUnread = receiverConvSnap.exists() ? (receiverConvSnap.val().unread || 0) : 0;
-
-        await update(receiverConvRef, {
-            ...updateData,
-            unread: currentUnread + 1
-        });
-
-    } catch (err) {
+        const recvSnap = await get(ref(db, 'conversations/' + currentChatPartner.uid + '/' + currentUser.uid));
+        const unread = recvSnap.exists() ? (recvSnap.val().unread || 0) : 0;
+        await update(ref(db, 'conversations/' + currentChatPartner.uid + '/' + currentUser.uid), { ...upd, unread: unread + 1 });
+    } catch(err) {
         console.error(err);
-        showToast('Error', 'Failed to send message. Try again.', 'error');
+        showToast('Error', 'Failed to send. Try again.', 'error');
     }
 };
 
-window.handleMessageKeydown = function(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-    }
+window.handleMsgKey = function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
 };
 
-// ===== MOBILE SIDEBAR =====
 window.showSidebar = function() {
     document.getElementById('sidebar').classList.remove('hidden');
 };
 
-// ===== CLOSE MODALS ON OVERLAY CLICK =====
-document.getElementById('requestsListModal').addEventListener('click', function(e) {
-    if (e.target === this) closeRequestsModal();
+// ===== MODAL CLOSE ON OVERLAY =====
+document.getElementById('incomingRequestModal').addEventListener('click', function(e) {
+    if (e.target === this) { pendingRequest = null; this.classList.remove('show'); }
 });
-
 </script>
 </body>
 </html>
